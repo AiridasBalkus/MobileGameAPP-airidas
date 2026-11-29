@@ -1,0 +1,11 @@
+﻿ID,Start time,Completion time,Device model and Android version,"Build ID (copy it exactly from Mino’s About screen, e.g. v0.8.0 (a1b2c3d4))",Install,"If the install failed, what did the phone say?",Minutes played,"Crash, freeze or “not responding” seen?","If yes: when, and what were you doing?",Smoothness,Heat,Battery drain,Control,Responsivness,I understood the goal,I wanted one more go,Difficulty felt fair,One thing to fix,One thing to keep,Consent: my anonymous responses can be used for a university project; no personal data is collected
+1,2026-11-05 14:28:39,2026-11-05 14:31:19,S25 Fe,V0.8.0 08279012,Worked first time,,5,None,,2,5,5,1,4,4,1,5,"Run faster, what does upgrade do?",Pause doesn't pause,I agree
+2,2026-11-09 09:23:38,2026-11-09 09:25:47,Samsung A15,v0.8.0 (08279012),Worked first time,,10,None,,3,3,3,4,4,3,4,3,,,I agree
+3,2026-11-25 18:22:08,2026-11-25 18:25:00,Samsung Galaxy S24 Ultra (Android 17),3ea667d3,Worked first time,,10,None,,3,5,5,2,4,3,3,3,More upgrades,art,I agree
+4,2026-11-27 20:37:50,2026-11-27 20:39:54,Samsung Galaxy S24 Ultra (Android 17),3ea667d3,Worked first time,,5,None,,5,5,5,5,5,5,5,5,Fix the character ,The sounds ,I agree
+5,2026-11-27 20:43:24,2026-11-27 20:45:54,Samsung Galaxy S24 Ultra (Android 17),3ea667d3,Worked first time,,10,None,,5,5,5,5,5,5,3,5,,The audio ,I agree
+6,2026-11-28 01:01:40,2026-11-28 01:03:29,Samsung Galaxy S24 Ultra (Android 17),3ea667d3,Worked first time,N/a,6,None,N/a,5,5,5,5,5,5,4,4,The speed ,The sounds ,I agree
+7,2026-11-28 16:18:50,2026-11-28 16:21:39,Samsung Galaxy S24 Ultra (Android 17),V0.9.1 3ea667d3,Worked first time,,5,None,,4,5,5,4,4,5,5,5,The pace at the beginning,The sounds,I agree
+8,2026-11-29 18:20:52,2026-11-29 18:22:40,Samsung Galaxy s26 Fe (Android 17),V0.9.1 3ea667d3,Needed help,Uknown sources,10,None,,4,5,5,4,3,5,4,4,Make it infinite ,Sounds,I agree
+9,2026-11-29 18:22:42,2026-11-29 18:23:29,Samsung Galaxy S24 Ultra (Android 17),V0.9.1 3ea667d3,Worked first time,,15,None,,3,5,5,4,4,5,4,5,More upgrades,The visual,I agree
+10,2026-11-29 18:23:44,2026-11-29 18:25:09,Samsung s23 FE,V0.9.1 3ea667d3,Worked first time,,5,None,,3,5,5,4,4,5,5,4,More upgrades,the sounds,I agree
