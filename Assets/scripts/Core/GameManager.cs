@@ -29,6 +29,11 @@ public class GameManager : MonoBehaviour
     public static bool LastRunNewBest { get; private set; }
     float _startZ;
 
+    // Endless after the finish line: passing finishDistance marks the run as finished,
+    // the run keeps going, and the death that follows ends it as Won.
+    public bool Finished { get; private set; }
+    public event Action FinishReached;
+
     // ResumeGuard state for the result delay
     CancellationTokenSource _resultCts;
     bool _paused;         // last value seen from LifecycleGuard
@@ -55,7 +60,18 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        if (Current == State.Playing && Distance >= finishDistance) Win();
+        if (Current == State.Playing && !Finished && Distance >= finishDistance) ReachFinish();
+    }
+    void ReachFinish()
+    {
+        Finished = true;
+        float t = Mathf.Round((Time.time - _startTime) * 10f) / 10f;
+        Telemetry.Log("level_complete", ("level_id", LevelId), ("time_s", t),
+            ("coins_earned", _coinsEarned), ("score", Score));
+        runner.GoToMaxSpeed();
+        var audio = AudioService.Instance;
+        if (audio) audio.NewBest();
+        FinishReached?.Invoke();   // FinishBanner shows "1,200 m! Keep going"
     }
     public void AddPickup()
     {
@@ -68,7 +84,8 @@ public class GameManager : MonoBehaviour
 
     }
     public void Win() => EndRun(State.Won);
-    public void Lose() => EndRun(State.Lost);
+    // A death after the finish line still counts as a win, with the full distance.
+    public void Lose() => EndRun(Finished ? State.Won : State.Lost);
     void OnPausedChanged(bool paused)
     {
         if (paused == _paused) return; // focus + pause both send true; launch sends false
@@ -86,7 +103,10 @@ public class GameManager : MonoBehaviour
         if (Current == State.Won || Current == State.Lost) return;
         SetState(end);
         float t = Mathf.Round((Time.time - _startTime) * 10f) / 10f;
-        if (end == State.Won)
+        if (Finished)   // level_complete was already logged at the finish line
+            Telemetry.Log("endless_end", ("level_id", LevelId), ("time_s", t),
+                ("distance", Distance), ("coins_earned", _coinsEarned), ("score", Score));
+        else if (end == State.Won)
             Telemetry.Log("level_complete", ("level_id", LevelId), ("time_s", t),
                 ("coins_earned", _coinsEarned), ("score", Score));
         else
