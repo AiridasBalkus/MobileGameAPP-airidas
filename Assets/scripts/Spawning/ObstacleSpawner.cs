@@ -10,7 +10,9 @@ public class ObstacleSpawner : MonoBehaviour
     public float spawnAheadDistanceZ = 40f; //distance ahead of player to spawn obstacles
     public float laneWidth = 2f; //width of each lane
     public float gapBetweenChunks = 14f;
-    public float stopSpawningAfterZ = 1180f; //stop spawning obstacles after this z position
+    // No longer used: the run keeps going after the 1,200 m finish (survey: "make it infinite").
+    // Kept so the serialized value in Game.unity still loads.
+    public float stopSpawningAfterZ = 1180f;
     [Header("Debugging - stress test")]
     public bool stressTest = false; //if true, will spawn obstacles every frame for testing purposes
     public float stressTestGap = 2f; //time interval between spawns during stress test
@@ -59,7 +61,7 @@ public class ObstacleSpawner : MonoBehaviour
             while (true)
             {
                 // Fill the track up to spawnAhead in front of the player
-                while (_nextChunkZ <= player.position.z + spawnAheadDistanceZ && _nextChunkZ < stopSpawningAfterZ)
+                while (_nextChunkZ <= player.position.z + spawnAheadDistanceZ)
                 {
                     int type = _first ? PickupLine : PickType(_nextChunkZ);
                     int lane = _first ? 0 : UnityEngine.Random.Range(-1, 2);

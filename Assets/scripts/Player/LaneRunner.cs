@@ -35,6 +35,9 @@ public class LaneRunner : MonoBehaviour
         transform.position = position; //update the position
     }
 
+    // Finish line reached (endless after 1,200 m): hold top speed from here on.
+    public void GoToMaxSpeed() => _speed = maxSpeed;
+
     public void ChangeLane(int direction)
     {
         int half = laneCount /2; // Calculate half the lane count for clamping
