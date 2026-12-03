@@ -1,51 +1,57 @@
-# Mino: Data-Use and Privacy Statement (v0.4.0, versionCode 4)
-Mino collects no personal data. It makes no network requests, contains no ads, analytics or third-party SDKs, and stores only game progress, settings and a local gameplay log on the device.
+# Mino: Data-Use and Privacy Statement (1.0.0, versionCode 10)
 
-## Data collected
-None. The app does not collect, transmit or share any user or device data.
+Checked against the installed release build on 1 Dec 2026 (Galaxy S24 Ultra, Android 17) with `adb shell dumpsys package com.airidasbalkus.mino`. Every sentence below is true of versionCode 10.
+
+Mino collects no personal data. It makes no network requests, contains no ads, analytics or third-party SDKs, and stores only game progress, settings and a local gameplay log on the phone.
+
+## Data collected or shared
+None. The app does not transmit or share any user or device data.
 
 ## Data stored on the device
-Game progress and player settings, stored with Unity `PlayerPrefs` (Android SharedPreferences, private to the app):
+Game progress and settings, stored with Unity `PlayerPrefs` (Android SharedPreferences, private to the app):
+
 | Key | Type | Purpose |
 |-----|------|---------|
 | haptics | int (0/1) | Vibration on or off |
 | textScale | float | UI text size (0.85 / 1.0 / 1.25) |
 | highscore | int | Best score, shown on the Result screen |
 | wallet.coins | int | Soft-currency balance earned in play |
-| wallet.level | int | Upgrade level bought with coins |
+| wallet.level | int | Lane-change upgrade level bought with coins |
 | wallet.magnet | int | Coin magnet upgrade level bought with coins (0-5), added in 0.9.3 |
 | perf_mode | int (0/1) | Balanced or High FPS setting |
 
-None of these values identify the player or the device.
+Plus the quality tier override and sound setting from the Settings menu. None of these values identify the player or the device.
 
-**Local telemetry log.** Gameplay events (session start, run start/end, upgrades, stub purchases) are appended to `telemetry.log` in `Application.persistentDataPath` (`/storage/emulated/0/Android/data/com.airidasbalkus.mino/files/`). Each line holds a timestamp, a random 8-character session id generated at launch (not linked to the player or device identity), the app version and build ID (first 8 characters of Unity's build GUID, identical for every install of the same APK), the device model and Android version, and game numbers (distance, time, coins, score). The file is never transmitted; it is read only by the developer over USB (`adb`) for balancing. It grows over time and is removed by uninstalling or clearing storage. See `docs/CA2/Economy_Telemetry_Map.md` for the full event list.
+**Local gameplay log.** Gameplay events (session start, run start and end, 1,200 m checkpoint, upgrades) are appended to `telemetry.log` in `Application.persistentDataPath` (`/storage/emulated/0/Android/data/com.airidasbalkus.mino/files/`). Each line holds a timestamp, a random 8-character session id created at launch (not linked to the player or device identity), the app version and build ID (the same for every install of this APK), the device model and Android version, the quality tier, and game numbers (distance, time, coins, score). The file never leaves the phone; the developer reads it only over USB (`adb`) for balancing. See `docs/CA2/Economy_Telemetry_Map.md`.
 
-**To remove all stored data:** uninstall the app, or use Settings > Apps > Mino > Storage > Clear data.
-
-## Closed-test feedback form (Week 8)
-The About screen links to an anonymous Microsoft Forms survey (SETU account, names and emails not recorded). Filling it in is voluntary and happens outside the app; the app itself still sends nothing. Responses are exported to CSV for the CA3 QA evidence pack.
+**To delete all stored data:** uninstall the app, or Settings > Apps > Mino > Storage > Clear data.
 
 ## Network activity
-None. No code uses UnityWebRequest, sockets or any online service (verified by searching the source for network APIs).
+None. No code uses UnityWebRequest, sockets or any online service (source searched for network APIs). The game behaves identically in airplane mode (`docs/QA/test-plan.md`, scenario 2). The About screen's "Give feedback" button opens an anonymous Microsoft Forms survey in the phone's browser; the app itself sends nothing.
 
 ## Third-party SDKs
-None. No ads, analytics, crash reporting, in-app purchase or social SDKs are included (verified in Package Manager).
+None that collect data. The build uses Unity's Input System, Adaptive Performance (Samsung/Android provider, reads thermal state on the device only), Universal Render Pipeline and TextMeshPro; none of them collect or transmit data. No ads, analytics, crash reporting, in-app purchase or social SDKs (checked in Package Manager).
 
 ## In-app purchases
-None. The "Buy 500 coins" button on the Result screen is a stub (`FakePurchaseProvider`) behind the `IPurchaseProvider` interface. It does not contact any store, take payment or collect any data; it only adds 500 coins locally and writes an `[iap-stub]` log line and a `purchase_stub` telemetry event.
+None. The "Buy 500 coins" test button (`FakePurchaseProvider`) is disabled in the release build; it never contacted a store or took payment.
 
-## Permissions requested
-From adb shell dumpsys package com.airidasbalkus.mino:
-| Permission | Justification |
-|------------|---------------|
-| `android.permission.VIBRATE` | One haptic pulse when the player hits an obstacle; can be switched off in the pause menu. |
-| `android.permission.INTERNET` | Declared by Unity's *Internet Access = Require* build setting; no code in this version makes network requests. Will be set to *Auto* in the next release so the permission is dropped. |
-| `com.airidasbalkus.mino.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Added automatically by AndroidX; private to this app and grants no access to user data. |
+## Permissions (from dumpsys on versionCode 10)
 
-## How this would be declared on Google Play
-- **Data collection:** "No data collected". Play counts data as *collected* only when it is transmitted off the device; progress, settings and the telemetry log kept locally are not collected.
-- **Data sharing:** "No data shared with third parties".
-- **In-app purchases:** none; the coin pack is a non-functional stub, so the store listing would not carry the "In-app purchases" label.
-- **Security practices:** no data is transmitted, so encryption in transit does not apply. Users can delete all local data by uninstalling or clearing storage.
-- **Privacy policy URL:** required before release on the closed, open or production tracks; this statement would be published at a public URL for that purpose.
-- **Internal testing track:** apps available only on the internal testing track are exempt from the Data safety section.
+| Permission | Type | Why it is there |
+|------------|------|-----------------|
+| `android.permission.VIBRATE` | Install | One haptic pulse when the player hits an obstacle; can be turned off in Settings |
+| `android.permission.INTERNET` | Install | Merged into the manifest by Unity even with Internet Access set to Auto. No Mino code makes a network request; the game is identical offline |
+| `android.permission.ACCESS_LOCAL_NETWORK` | Runtime, granted automatically | Not requested by Mino. Android 17 grants it implicitly to apps that hold INTERNET and target an API level below 37 (Mino targets 36), so they keep their existing access. Mino never contacts the local network |
+
+## Play Console Data safety answers (awareness only; Mino is sideloaded)
+
+| Question | Answer for Mino 1.0.0 |
+|----------|-----------------------|
+| Is data collected or shared? | No. Play counts data as collected only when it leaves the device; progress, settings and the gameplay log stay on the phone |
+| What type of data? | None collected. Stored locally: game progress, settings, gameplay log (no personal data) |
+| Why? | Locally: to keep progress and settings between sessions and for developer balancing over USB |
+| Optional or required? | Not applicable: nothing is collected. The feedback survey is voluntary and outside the app |
+| Encrypted in transit? | Not applicable: nothing is transmitted |
+| Can users delete it? | Yes: uninstall, or Clear data in Settings > Apps > Mino > Storage |
+
+A public privacy policy URL would be required before release on the closed, open or production tracks; this statement would be published for that purpose.
