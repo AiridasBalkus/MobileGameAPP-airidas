@@ -36,21 +36,22 @@ Release builds are signed with a private release keystore that is **not** stored
 2. **File > Build Profiles**: select **Android Release** (switch platform to Android if asked).
 3. Check **Edit > Project Settings > Player > Android > Other Settings**:
    - Package Name com.airidasbalkus.mino
-   - Version 0.9.1, Bundle Version Code 7
+   - Version 1.0.0, Bundle Version Code 10
    - Scripting Backend **IL2CPP**, Target Architectures **ARM64**
-   - Minimum API Level 26, Target API Level Automatic (highest installed)
+   - Minimum API Level 26, Target API Level Automatic (highest installed; 1.0.0 shipped with targetSdk 36)
+   - Frame Timing Stats **on** (Adaptive Performance requires it)
 4. **Publishing Settings**: select the release keystore (see Signing) and enter both passwords.
 5. In the build profile, Development Build **off**, Build App Bundle **off**.
-6. **Build** to releases/Mygame-0.9.1-arm64.apk.
+6. **Build** to Builds/Final/Mino-1.0.0-arm64.apk. The About screen's build date, git hash and versionCode are stamped automatically before every build (`Assets/Editor/BuildInfoStamper.cs`); commit before building so the hash matches.
 7. With the phone connected (USB debugging on):
-   `adb install -r releases/Mygame-0.9.1-arm64.apk`
-   `adb shell dumpsys package com.airidasbalkus.mino | findstr version` → expect `versionCode=7`, `versionName=0.9.1`.
+   `adb install -r Builds/Final/Mino-1.0.0-arm64.apk`
+   `adb shell dumpsys package com.airidasbalkus.mino | findstr version` → expect `versionCode=10`, `versionName=1.0.0`. `findstr DEBUGGABLE` must print nothing.
 
 Earlier development builds (versionCodes 1–4) were sideloaded for testing only; v0.2.0 / versionCode 2 is the first tagged release. If a phone still has one of those installed, run `adb uninstall com.airidasbalkus.mino` first.
 
 
 ## Device targets
-- Minimum API: 26 (Android 8.0); target API: 36 (Automatic)
+- Minimum API: 26 (Android 8.0); target API: 36 (Automatic), which meets Google Play's API 36 floor from 31 Aug 2026
 - Current Play target API policy: https://support.google.com/googleplay/android-developer/answer/11926878
 - ABI: arm64-v8a only
 - Tested: see docs/CA1/device-matrix.md (Galaxy S24 Ultra, Android 17: runs, current; XCover Pro, Android 13: runs; OPPO Find X5 Pro: ran until broken; x86_64 emulator: installs, does not run under ARM64 translation)
@@ -59,14 +60,15 @@ Earlier development builds (versionCodes 1–4) were sideloaded for testing only
 
 ## Controls
 - Swipe left / right: change lane (3 lanes, portrait, one thumb).
-- Collect coins; tap Upgrade (in-run) to buy faster lane changes.
+- Collect coins; tap the in-run upgrade buttons to buy **Faster lane change** or **Coin magnet** (pulls nearby coins in; 5 levels).
+- Pass 1,200 m: a checkpoint banner shows and the run continues at top speed; a crash after it counts as a finish.
 - Pause button (top right) or Android Back: pause. Resume continues in place.
 - Home / app switch / notification shade: the game pauses itself and mutes audio.
 - Settings (pause menu): haptics, sound, text size, Balanced / High FPS, quality tier (Auto / Low / Mid / High, applies on next launch).
 - Back on the About panel closes it.
 
 ## Known Issues
-See [KnownIssues.md](KnownIssues.md): KI-01 first chunk blocking the start lane, KI-02 nav bar over the score, KI-03 HUD pause button (all fixed in 0.9.1).
+Ranked bug list with known issues and workarounds: [docs/QA/bugs.md](docs/QA/bugs.md). QA evidence pack: [docs/QA/](docs/QA/) (test plan, performance, bugs, survey, release checklist). Journal: [docs/Journal/journal.md](docs/Journal/journal.md). Slides: [docs/Slides/](docs/Slides/).
 
 ## AI assistance
 Claude (Anthropic) was used as a step-by-step guide through the lab sheets: explaining settings and error logs, which I reviewed and edited. All builds, installs and measurements were run by me on my own device.
@@ -74,3 +76,7 @@ Claude (Anthropic) was used as a step-by-step guide through the lab sheets: expl
 - Week 7 Lab B: Claude guided the thermal soak step by step, calculated the p99 values from my Profile Analyzer CSV exports and summarised my logcat files
 - Week 8 Lab A: Claude guided the release build, build stamp, drafted the QA docs from my build outputs, which I reviewed and edited.
 - Week 9 Lab A + showcase: Claude wrote the device tier code, the underwater art/audio wiring and the UI skin bake tool, and drafted the Week 9 docs. I reviewed the code, did the Editor setup, builds and device tests myself, and drafted the Reflective Journal and one-page Performance Baseline from my own logs and measurements, which I checked and edited.
+- Week 11 Lab A: Claude guided the Perfetto/AGI captures and the ResumeGuard resume tests.
+- Week 11 Lab B + Week 12 Lab A: Claude extended FrameTimeSampler with GPU time (FrameTimingManager), wrote the BuildInfo stamper and the About-screen title/build-date change, and drafted the QA pack, privacy statement and release checklist from my measurements. I ran every build, measurement, dumpsys check and cold start myself. Correction: Claude told me to untick Frame Timing Stats for release; Unity warned Adaptive Performance needs it, so it stays on.
+- Survey fixes (0.9.3): Claude Code wrote the coin magnet, endless run past 1,200 m and diver look. It could not compile; I did the Editor wiring and ran its nine-step on-device test.
+- CA3 slides and journal: Claude drafted both from my repo notes and data; I reviewed and edited them. Full statement in docs/Journal/journal.md, section 6.

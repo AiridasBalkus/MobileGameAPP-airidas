@@ -15,7 +15,9 @@
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
-/[Bb]uilds/
+/[Bb]uilds/*
+# CA3: keep the final release APK and play-through in git
+!/[Bb]uilds/Final/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
@@ -77,6 +79,7 @@ mono_crash.*
 # Builds
 *.apk
 !/releases/*.apk
+!/[Bb]uilds/Final/*.apk
 *.aab
 *.unitypackage
 *.unitypackage.meta

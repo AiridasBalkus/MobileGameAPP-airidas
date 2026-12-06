@@ -36,7 +36,7 @@ AGI System Profile on 0.9.0 dev ([`../CA3/perf/agi-2026-11-12.md`](../CA3/perf/a
 |-------|---------|-------|-------|
 | 0.9.0 dev | Render targets (AGI) | 113.9 MB | Budget 64 MB; 4x MSAA at 1080 x 2340 plus the bloom chain. Re-measure after BUG-01 |
 | 1.0.0 | Total PSS (`adb shell dumpsys meminfo com.airidasbalkus.mino`) | | Final build, mid-run |
-| 1.0.0 | APK size | | |
+| 1.0.0 (10) | APK size | 34.9 MB | Release, IL2CPP, ARM64 (Builds/Final/Mino-1.0.0-arm64.apk); 0.3.1 was 31.2 MB before the art pass |
 
 ## GC allocations per frame
 
@@ -61,5 +61,5 @@ Gameplay scripts avoid per-frame garbage: obstacles and pickups are pooled, HUD 
 |-------|--------|-------------------------|
 | 0.3.1 | XCover Pro | 349 ms |
 | 0.8.0 | S24 Ultra | 118 ms (warm 34 ms) |
-| 1.0.0 | S24 Ultra | |
+| 1.0.0 (10) | S24 Ultra | 130 ms (126 / 130 / 130), release build, 6 Dec 2026 |
 | 1.0.0 | second phone | |

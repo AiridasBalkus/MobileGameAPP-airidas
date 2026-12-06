@@ -18,11 +18,10 @@ Evidence: Week 8 full run in [`../CA3/qa/test-plan.md`](../CA3/qa/test-plan.md) 
 
 | # | Scenario | Device | Build | Pass/Fail | Notes |
 |---|----------|--------|-------|-----------|-------|
-| 1 | Resume and background | S24 Ultra, Android 17 | 1.0.0 | | |
-| 2 | No network | S24 Ultra, Android 17 | 1.0.0 | | |
-| 3 | Rotation | S24 Ultra, Android 17 | 1.0.0 | | |
-| 4 | Battery saver | S24 Ultra, Android 17 | 1.0.0 | | |
-| 5 | Low RAM | S24 Ultra, Android 17 | 1.0.0 | | |
-| 6 | Cold start | S24 Ultra, Android 17 | 1.0.0 | | |
-| 6 | Cold start | second phone | 1.0.0 | | |
-| 7 | Warm start | S24 Ultra, Android 17 | 1.0.0 | | |
+| 1 | Resume and background | S24 Ultra, Android 17 | 1.0.0 || Pass | |
+| 2 | No network | S24 Ultra, Android 17 | 1.0.0 | Pass | Mino makes no network requests|
+| 3 | Rotation | S24 Ultra, Android 17 | 1.0.0 | Pass | No new session_start during the test |
+| 4 | Battery saver | S24 Ultra, Android 17 | 1.0.0 | N/A | same as the pervious build |
+| 5 | Low RAM | S24 Ultra, Android 17 | 1.0.0 | Pass | Process survived |
+| 6 | Cold start | S24 Ultra, Android 17 | 1.0.0 (10) | Pass | TotalTime 126 / 130 / 130 ms, median 130 ms (LaunchState COLD), 6 Dec 2026 |
+| 7 | Warm start | S24 Ultra, Android 17 | 1.0.0 | Pass | Median 35 ms (HOT) |
