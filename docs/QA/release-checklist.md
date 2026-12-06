@@ -24,9 +24,9 @@ Checked in **Edit > Project Settings > Player > Android** and **File > Build Pro
 | APK size | file properties | |
 | Build log | Unity Console after Build | |
 
-## Install on two phones
+## Install on one phone
 
 | Phone | Android | Install | About opens | Session, Home, return, Back | Cold start TotalTime |
 |-------|---------|---------|-------------|-----------------------------|----------------------|
-| Galaxy S24 Ultra (SM-S928U1) | 17 | | | | |
+| Galaxy S24 Ultra (SM-S928U1) | 17 | Success (adb install -r) | Yes | Played one session (recorded in final-playthrough.mp4) | 130 ms median (126 / 130 / 130) |
 | | | | | | |
